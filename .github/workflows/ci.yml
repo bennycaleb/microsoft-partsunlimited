@@ -18,6 +18,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Ignorer global.json (SDK 2.2 obsolète)
+        run: rm -f global.json
+
       - name: Restaurer les dépendances
         run: dotnet restore PartsUnlimited.sln
 
