@@ -1,0 +1,25 @@
+name: Unlimited Parts - CI
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restaurer les dépendances
+        run: dotnet restore PartsUnlimited.sln
+
+      - name: Compiler
+        run: dotnet build PartsUnlimited.sln --configuration Release --no-restore
