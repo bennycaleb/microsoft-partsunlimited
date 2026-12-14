@@ -24,5 +24,8 @@ jobs:
       - name: Restaurer les dépendances
         run: dotnet restore PartsUnlimited.sln
 
-      - name: Compiler
-        run: dotnet build PartsUnlimited.sln --configuration Release --no-restore
+      - name: Compiler (modèles et WebJobs)
+        run: |
+          dotnet build src/PartsUnlimited.Models/PartsUnlimited.Models.csproj --configuration Release --no-restore
+          dotnet build src/PartsUnlimited.WebJobs.ProcessOrder/PartsUnlimited.WebJobs.ProcessOrder.csproj --configuration Release --no-restore
+          dotnet build src/PartsUnlimited.WebJobs.UpdateProductInventory/PartsUnlimited.WebJobs.UpdateProductInventory.csproj --configuration Release --no-restore
